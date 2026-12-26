@@ -2,3 +2,4 @@
 *.py[cod]
 .test-deps/
 .venv/
+.env
