@@ -27,22 +27,19 @@ format:
 
 install-deps:
 	apt-get update
-	apt-get install -y python3 python3-venv python3-pip nginx openssl rsync postgresql-client
+	apt-get install -y python3 python3-flask python3-psycopg gunicorn nginx openssl rsync postgresql-client
 
 install: install-project install-config install-service
 
 install-project:
-	id -u afsphere >/dev/null 2>&1 || useradd --system --user-group --home-dir /opt/afsphere --shell /usr/sbin/nologin afsphere
 	install -d -m 755 /opt/afsphere
 	rsync -a --exclude='__pycache__/' --exclude='*.pyc' --chmod=D755,F644 afsphere/ /opt/afsphere/afsphere/
 	install -m 644 requirements.txt /opt/afsphere/requirements.txt
 	install -d -m 755 /opt/afsphere/psql
 	rsync -a --chmod=D755,F644 psql/ /opt/afsphere/psql/
-	$(PYTHON) -m venv /opt/afsphere/.venv
-	/opt/afsphere/.venv/bin/pip install -r /opt/afsphere/requirements.txt
 
 install-config:
-	install -d -m 750 -o root -g afsphere /etc/afsphere
+	install -d -m 750 -o root -g root /etc/afsphere
 	install -m 644 deploy/gunicorn.conf.py /etc/afsphere/gunicorn.conf.py
 	@test -f /etc/afsphere/afsphere.env || install -m 600 deploy/afsphere.env.example /etc/afsphere/afsphere.env
 

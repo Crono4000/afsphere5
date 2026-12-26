@@ -1,6 +1,9 @@
 # Debian installation
 
 Run from the project directory on Debian. Python 3.10 or newer is required.
+The afsphere5 service runs as root using /usr/bin/gunicorn.
+Dependencies are installed system-wide through apt with make install-deps.
+make install assumes these dependencies are already available.
 PostgreSQL must already be configured and the application schema initialized.
 
 ```sh
