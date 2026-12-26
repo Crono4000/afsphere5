@@ -27,16 +27,21 @@ format:
 
 install-deps:
 	apt-get update
-	apt-get install -y python3 python3-flask python3-psycopg gunicorn nginx openssl rsync postgresql-client
+	apt-get install -y python3 python3-flask python3-psycopg gunicorn nginx openssl postgresql-client
 
 install: install-project install-config install-service
 
 install-project:
 	install -d -m 755 /opt/afsphere
-	rsync -a --exclude='__pycache__/' --exclude='*.pyc' --chmod=D755,F644 afsphere/ /opt/afsphere/afsphere/
+	install -d -m 755 /opt/afsphere/afsphere
+	cp -R afsphere/. /opt/afsphere/afsphere/
+	find /opt/afsphere/afsphere -type d -exec chmod 755 {} +
+	find /opt/afsphere/afsphere -type f -exec chmod 644 {} +
 	install -m 644 requirements.txt /opt/afsphere/requirements.txt
 	install -d -m 755 /opt/afsphere/psql
-	rsync -a --chmod=D755,F644 psql/ /opt/afsphere/psql/
+	cp -R psql/. /opt/afsphere/psql/
+	find /opt/afsphere/psql -type d -exec chmod 755 {} +
+	find /opt/afsphere/psql -type f -exec chmod 644 {} +
 
 install-config:
 	install -d -m 750 -o root -g root /etc/afsphere
