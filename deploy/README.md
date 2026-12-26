@@ -35,7 +35,7 @@ CA-issued certificate chain in /etc/afsphere/tls/cert.pem and its private key in
 /etc/afsphere/tls/key.pem. Certificate generation refuses to overwrite files.
 
 Application files go to /opt/afsphere, Gunicorn configuration to /etc/afsphere,
-the unit to /etc/systemd/system/afsphere.service, and the selected Nginx site to
+the unit to /etc/systemd/system/afsphere5.service, and the selected Nginx site to
 /etc/nginx/sites-available/afsphere with a link in sites-enabled. HTTP and HTTPS
 are alternative configurations for the same site. Nginx verifies configuration
 before reload. Existing unrelated sites are kept.
@@ -47,7 +47,7 @@ Those counters reset on restart.
 
 ```sh
 sudo make status
-sudo journalctl -u afsphere -f
+sudo journalctl -u afsphere5 -f
 sudo make install
 sudo make restart
 ```

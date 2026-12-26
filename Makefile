@@ -47,7 +47,7 @@ install-config:
 	@test -f /etc/afsphere/afsphere.env || install -m 600 deploy/afsphere.env.example /etc/afsphere/afsphere.env
 
 install-service:
-	install -m 644 deploy/afsphere.service /etc/systemd/system/afsphere.service
+	install -m 644 deploy/afsphere5.service /etc/systemd/system/afsphere5.service
 	systemctl daemon-reload
 
 nginx-http:
@@ -75,10 +75,10 @@ nginx-https:
 	systemctl reload-or-restart nginx
 
 start:
-	systemctl enable --now afsphere
+	systemctl enable --now afsphere5
 
 restart:
-	systemctl restart afsphere
+	systemctl restart afsphere5
 
 status:
-	systemctl status afsphere --no-pager
+	systemctl status afsphere5 --no-pager
