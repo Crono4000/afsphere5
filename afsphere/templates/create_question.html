@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}New question{% endblock %}
+{% block content %}
+<h1>New question</h1>
+<form id="question-form"><label>Question<textarea name="question" rows="4" required></textarea></label>
+<label>Question collections<input name="tags" data-suggest="question-collections" autocomplete="off" placeholder="python databases"></label>
+<p>Separate names with spaces. Unknown collections are ignored.</p>
+<button>Save question</button><p class="status" role="status"></p><a id="saved-link" hidden href="/questions">Browse questions</a></form>
+{% endblock %}

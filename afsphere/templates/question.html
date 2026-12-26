@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Question #{{ question.question_id }}{% endblock %}
+{% block body_class %}question-thread{% endblock %}
+{% block content %}
+<div class="question-toolbar">
+<a href="{{ url_for('search_questions_page') }}">Back to questions</a>
+<a class="button" href="{{ url_for('create_answer_page', question_id=question.question_id) }}">Add answer</a>
+</div>
+<div class="thread-frame">
+<section class="question-panel" tabindex="0" aria-label="Question and answers">
+<h1 class="question-heading">{{ question.question_content }}</h1>
+<h2>{{ answers|length }} {{ 'answer' if answers|length == 1 else 'answers' }}</h2>
+<div class="comments">
+{% for answer in answers %}
+<a class="answer answer-link" href="{{ url_for('answer_page', answer_id=answer.answer_id) }}">
+<span class="answer-score">Score {{ answer.answer_score }}</span>
+<p class="question-content">{{ answer.answer_content }}</p>
+</a>
+{% else %}<p>No answers yet.</p>{% endfor %}
+</div>
+</section>
+</div>
+{% endblock %}

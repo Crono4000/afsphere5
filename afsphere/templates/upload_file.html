@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Upload file</h1><form id="upload-form" enctype="multipart/form-data">
+<label>File<input type="file" name="file" required></label>
+<label>Tags<input name="tags" data-suggest="file-tags" autocomplete="off" placeholder="research notes"></label>
+<p>Separate tags with spaces. Unknown tags are ignored.</p>
+<button>Upload</button><p class="status" role="status"></p></form>{% endblock %}

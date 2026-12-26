@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ title }}</h1><p><a href="/labels/{{ kind }}">Search by name</a> | <a href="/labels/{{ kind }}/new">Create</a></p>
+{% if creating %}<form id="label-create" data-kind="{{ kind }}"><label>Name<input name="tag_name" required></label><label>Content<textarea name="tag_content" rows="8"></textarea></label><button>Save</button><p class="status" role="status"></p></form>
+{% else %}<form id="label-search" data-kind="{{ kind }}"><label>Name<input name="name" data-suggest="{{ kind }}" data-single="true" autocomplete="off"></label><button>Search</button><p class="status" role="status"></p></form><table><thead><tr><th>Name</th><th>Content</th></tr></thead><tbody id="label-results"></tbody></table>{% endif %}
+{% endblock %}

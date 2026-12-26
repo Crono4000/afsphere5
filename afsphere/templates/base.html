@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Question library{% endblock %} | Afsphere</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script defer src="{{ url_for('static', filename='app.js') }}"></script></head>
+<body class="{% block body_class %}{% endblock %}"><header><nav><a class="brand" href="/">Afsphere</a><a href="/questions">Questions</a><a href="/questions/new">New question</a><a href="/files">Files</a><a href="/files/new">Upload file</a><a href="/labels/question-collections">Question collections</a><a href="/labels/file-tags">File tags</a></nav></header>
+<main>{% block content %}{% endblock %}</main></body></html>

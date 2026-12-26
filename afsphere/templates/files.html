@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="question-toolbar"><h1>Files</h1><a class="button" href="/files/new">Upload file</a></div>
+<form id="files-form"><label>Tags<input name="tags" data-suggest="file-tags" autocomplete="off" placeholder="All tags"></label>
+<button>Search</button><p class="status" role="status"></p></form>
+<table><thead><tr><th>ID</th><th>File</th></tr></thead><tbody id="file-results"></tbody></table>{% endblock %}

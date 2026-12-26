@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<a href="/files">Back to files</a><h1>{{ file.file_name }}</h1>
+{% set content_url = url_for('file_content', file_id=file.file_id) %}
+<div class="file-preview">
+{% if media_type == 'application/pdf' %}
+<iframe src="{{ content_url }}" title="{{ file.file_name }}"></iframe>
+{% elif media_type.startswith('image/') %}
+<img src="{{ content_url }}" alt="{{ file.file_name }}">
+{% elif media_type.startswith('video/') %}
+<video controls preload="metadata" src="{{ content_url }}">Your browser cannot play this video.</video>
+{% elif media_type.startswith('audio/') %}
+<audio controls preload="metadata" src="{{ content_url }}">Your browser cannot play this audio.</audio>
+{% else %}<p>A preview is not available for this file type.</p>{% endif %}
+</div><p><a href="{{ content_url }}?download=1">Download file</a></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Questions{% endblock %}
+{% block content %}
+<h1>Questions</h1>
+<form id="search-form"><div class="filters"><label>Question collections<input name="tags" data-suggest="question-collections" autocomplete="off" placeholder="All collections"></label>
+<button>Search</button></div>
+<p>Separate names with spaces. Results match every collection and any selected type.</p><p class="status" role="status"></p></form>
+<table><thead><tr><th scope="col">ID</th><th scope="col">Question</th></tr></thead><tbody id="results"></tbody></table>
+{% endblock %}

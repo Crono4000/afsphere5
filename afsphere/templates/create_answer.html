@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Add answer{% endblock %}
+{% block content %}
+<a href="{{ url_for('question_page', question_id=question.question_id) }}">Back to question</a>
+<h1 class="question-heading">{{ question.question_content }}</h1>
+<form id="answer-form" data-url="{{ url_for('add_answer', question_id=question.question_id) }}">
+<label for="answer-content">Your answer</label>
+<textarea id="answer-content" name="answer" rows="14" required autofocus></textarea>
+<button type="submit">Save answer</button>
+<p class="status" role="status" aria-live="polite"></p>
+</form>
+{% endblock %}
